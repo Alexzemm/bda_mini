@@ -1,0 +1,60 @@
+/* Style for bold text (markdown **text**) */
+.search-answer strong,
+.search-answer b {
+	font-weight: bold;
+	color: #60a5fa;
+}
+
+/* Section headers (e.g. markdown ## or custom) */
+.search-answer h2,
+.search-answer h3 {
+	font-weight: 700;
+	margin-top: 1.5em;
+	margin-bottom: 0.5em;
+	color: #38bdf8;
+}
+
+/* Horizontal rule for section separation */
+.search-answer hr {
+	border: none;
+	border-top: 2px solid #e0e0e0;
+	margin: 2em 0;
+}
+
+/* Bullet points */
+.search-answer ul,
+.search-answer ol {
+	margin-left: 2em;
+	margin-bottom: 1em;
+}
+.search-answer li {
+	margin-bottom: 0.5em;
+	font-size: 1em;
+	color: #e5e7eb;
+}
+
+/* Code blocks */
+.search-answer pre,
+.search-answer code {
+	background: #18181B;
+	border-radius: 4px;
+	padding: 0.5em 1em;
+	font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace;
+	font-size: 0.97em;
+	color: #94a3b8;
+	margin: 1em 0;
+	display: block;
+	overflow-x: auto;
+}
+
+/* Main answer container */
+.search-answer {
+	font-size: 1.08em;
+	line-height: 1.7;
+	color: #f3f4f6;
+	background: #18181B;
+	border-radius: 8px;
+	padding: 2em;
+	margin: 2em 0;
+	box-shadow: 0 2px 8px rgba(60,60,60,0.07);
+}
