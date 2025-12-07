@@ -119,14 +119,26 @@ export const POST = async (req) => {
       }
 
       const textChunks = optimizeChunks(paragraphs, 50, 300);
-      const chunkEmbeddings = [];
       
       console.log(`Processing ${textChunks.length} chunks...`);
       
-      for (const chunk of textChunks) {
-        const embedding = await generateEmbeddings(chunk);
-        chunkEmbeddings.push({ text: chunk, embedding });
+      // Call Python service for batch embedding generation
+      const PYTHON_SERVICE_URL = process.env.PYTHON_SERVICE_URL || 'http://localhost:8000';
+      const embeddingResponse = await fetch(`${PYTHON_SERVICE_URL}/generate-embeddings-batch`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ texts: textChunks })
+      });
+      
+      if (!embeddingResponse.ok) {
+        throw new Error('Python service embedding generation failed');
       }
+      
+      const { embeddings } = await embeddingResponse.json();
+      const chunkEmbeddings = textChunks.map((chunk, idx) => ({
+        text: chunk,
+        embedding: embeddings[idx]
+      }));
 
       // Save to MongoDB
       const knowledgeFile = new KnowledgeFile({

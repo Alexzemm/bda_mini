@@ -34,17 +34,63 @@
 }
 
 /* Code blocks */
-.search-answer pre,
-.search-answer code {
-	background: #18181B;
-	border-radius: 4px;
-	padding: 0.5em 1em;
-	font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace;
-	font-size: 0.97em;
-	color: #94a3b8;
+.search-answer pre {
+	background: #0f172a;
+	border: 1px solid #334155;
+	border-radius: 6px;
+	padding: 1em;
 	margin: 1em 0;
-	display: block;
 	overflow-x: auto;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.search-answer code {
+	font-family: 'Fira Code', 'Fira Mono', 'Consolas', 'Monaco', 'Courier New', monospace;
+	font-size: 0.9em;
+	line-height: 1.5;
+	color: #e2e8f0;
+}
+
+.search-answer pre code {
+	display: block;
+	padding: 0;
+	background: transparent;
+	border: none;
+	color: #e2e8f0;
+}
+
+/* Inline code */
+.search-answer p code,
+.search-answer li code {
+	background: #1e293b;
+	border: 1px solid #334155;
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	font-size: 0.9em;
+	color: #fbbf24;
+}
+
+/* Syntax highlighting colors for code blocks */
+.search-answer pre code .comment {
+	color: #64748b;
+	font-style: italic;
+}
+
+.search-answer pre code .keyword {
+	color: #c084fc;
+	font-weight: bold;
+}
+
+.search-answer pre code .string {
+	color: #34d399;
+}
+
+.search-answer pre code .function {
+	color: #60a5fa;
+}
+
+.search-answer pre code .number {
+	color: #f472b6;
 }
 
 /* Main answer container */
